@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Disease Finder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    <div class="container">
+        <header>
+            <h1>AI Disease Finder</h1>
+            <p>Speak or describe your symptoms. Our AI will analyze them and suggest potential conditions in your chosen language.</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="language-selector">
+                    <label for="language-select">Select Language:</label>
+                    <select id="language-select">
+                        <option value="English">English</option>
+                        <option value="Hindi" data-lang="hi-IN">Hindi (हिंदी)</option>
+                        <option value="Bengali" data-lang="bn-IN">Bengali (বাংলা)</option>
+                        <option value="Telugu" data-lang="te-IN">Telugu (తెలుగు)</option>
+                        <option value="Marathi" data-lang="mr-IN">Marathi (मराठी)</option>
+                        <option value="Tamil" data-lang="ta-IN">Tamil (தமிழ்)</option>
+                        <option value="Urdu" data-lang="ur-IN">Urdu (اردو)</option>
+                        <option value="Gujarati" data-lang="gu-IN">Gujarati (ગુજરાતી)</option>
+                        <option value="Kannada" data-lang="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                        <option value="Malayalam" data-lang="ml-IN">Malayalam (മലയാളം)</option>
+                        <option value="Odia" data-lang="or-IN">Odia (ଓଡ଼ିଆ)</option>
+                        <option value="Punjabi" data-lang="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                        <option value="Assamese" data-lang="as-IN">Assamese (অসমীয়া)</option>
+                        <option value="Bodo" data-lang="brx-IN">Bodo (बड़ो)</option>
+                        <option value="Dogri" data-lang="doi-IN">Dogri (डोगरी)</option>
+                        <option value="Kashmiri" data-lang="ks-IN">Kashmiri (कॉशुर)</option>
+                        <option value="Konkani" data-lang="kok-IN">Konkani (कोंकणी)</option>
+                        <option value="Maithili" data-lang="mai-IN">Maithili (मैथिली)</option>
+                        <option value="Manipuri" data-lang="mni-IN">Manipuri (মৈতৈলোন্)</option>
+                        <option value="Nepali" data-lang="ne-IN">Nepali (नेपाली)</option>
+                        <option value="Sanskrit" data-lang="sa-IN">Sanskrit (संस्कृतम्)</option>
+                        <option value="Santali" data-lang="sat-IN">Santali (ᱥᱟᱱᱛᱟᱲᱤ)</option>
+                        <option value="Sindhi" data-lang="sd-IN">Sindhi (سنڌي)</option>
+                        <option value="Spanish" data-lang="es-ES">Spanish (Español)</option>
+                        <option value="French" data-lang="fr-FR">French (Français)</option>
+                    </select>
+                </div>
+                
+                <div class="textarea-wrapper">
+                    <textarea id="symptoms-input" placeholder="E.g., I have a severe headache, slight fever, and I feel nauseous..." rows="5"></textarea>
+                    <button id="mic-btn" class="mic-btn" title="Click to speak">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </button>
+                </div>
+                
+                <p id="recording-status" class="recording-status hidden">Listening...</p>
+                
+                <button id="analyze-btn">
+                    <span class="btn-text">Analyze Symptoms</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </div>
+
+            <div id="result-section" class="result-section hidden">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h2>Analysis Result</h2>
+                        <div id="read-aloud-controls" class="read-aloud-controls" style="display: none;">
+                            <select id="voice-select" class="voice-select" title="Select Read-Aloud Voice">
+                                <option value="en">English</option>
+                                <option value="ta">Tamil (தமிழ்)</option>
+                                <option value="te">Telugu (తెలుగు)</option>
+                                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                                <option value="hi">Hindi (हिंदी)</option>
+                                <option value="ml">Malayalam (മലയാളം)</option>
+                                <option value="bn">Bengali (বাংলা)</option>
+                                <option value="mr">Marathi (मराठी)</option>
+                                <option value="gu">Gujarati (ગુજરાતી)</option>
+                                <option value="ur">Urdu (اردو)</option>
+                                <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                                <option value="ne">Nepali (नेपाली)</option>
+                            </select>
+                            <button id="read-aloud-btn" class="read-aloud-btn" title="Read Aloud">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="result-content" class="markdown-content"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+    <script src="/static/script.js?v=4"></script>
+</body>
+</html>
